@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Success Cases | GrowthMUSE</title>
+<style>
+  :root{
+    --pink:#EC4979;
+    --pink-dark:#D93A68;
+    --yellow:#F4C430;
+    --brown:#5B4636;
+    --black:#111111;
+    --gray:#666666;
+    --light-gray:#e8e8e8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color:var(--black);
+    line-height:1.6;
+    overflow-x:hidden;
+    background:#fff;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* Header */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 40px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .logo{font-size:1.6rem; font-weight:800; color:var(--black);}
+  .logo span{color:var(--pink);}
+  nav{display:flex; gap:32px; align-items:center;}
+  nav a{
+    font-weight:600; font-size:0.95rem; color:var(--black);
+    padding-bottom:6px; position:relative;
+  }
+  nav a.active{color:var(--pink);}
+  nav a.active::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:100%; height:2px; background:var(--pink);
+  }
+  .btn-primary{
+    background:var(--pink); color:#fff; padding:12px 26px;
+    border-radius:30px; font-weight:700; font-size:0.95rem;
+    border:none; cursor:pointer; display:inline-block;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-primary:hover{background:var(--pink-dark); transform:translateY(-2px);}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    max-width:1200px;
+    margin:20px auto 0;
+    padding:70px 40px;
+    background:var(--black);
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero-pink-blob{
+    position:absolute;
+    left:-80px; top:-40px;
+    width:220px; height:220px;
+    background:var(--pink);
+    border-radius:50%;
+  }
+  .hero-yellow-squiggle{
+    position:absolute;
+    left:60px; bottom:30px;
+    width:100px;
+  }
+  .hero-dot-ring{
+    position:absolute;
+    right:60px; top:40%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+  }
+  .hero-dot-ring span{width:6px; height:6px; border-radius:50%; background:var(--yellow);}
+  .hero-content{position:relative; z-index:2;}
+  .hero-content h1{
+    color:#fff;
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:16px;
+  }
+  .hero-content p{
+    color:#ccc;
+    font-size:1.05rem;
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  /* Case grid */
+  .cases-section{
+    max-width:1200px;
+    margin:60px auto;
+    padding:0 40px;
+  }
+  .cases-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .case-card{
+    border:1px solid #eee;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 4px 16px rgba(0,0,0,0.04);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .case-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 24px rgba(0,0,0,0.08);
+  }
+  .case-image-wrap{
+    position:relative;
+    background:var(--light-gray);
+    height:220px;
+  }
+  .case-tag{
+    position:absolute;
+    top:16px; left:16px;
+    background:var(--pink);
+    color:#fff;
+    font-size:0.78rem;
+    font-weight:700;
+    padding:6px 14px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    z-index:2;
+  }
+  .case-image-placeholder{
+    width:100%; height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#bbb;
+    font-size:3rem;
+  }
+  .case-body{padding:28px;}
+  .case-body h3{
+    font-size:1.3rem;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .case-body p{
+    color:var(--gray);
+    font-size:0.9rem;
+    margin-bottom:20px;
+  }
+  .case-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+    padding:18px 0;
+    margin-bottom:18px;
+  }
+  .stat{
+    text-align:center;
+    border-right:1px solid #eee;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .stat-icon{font-size:1.1rem; margin-bottom:4px;}
+  .stat .stat-value{
+    font-weight:800;
+    font-size:1.05rem;
+    color:var(--pink);
+  }
+  .stat .stat-label{
+    font-size:0.75rem;
+    color:var(--gray);
+  }
+  .view-case{
+    color:var(--pink);
+    font-weight:700;
+    font-size:0.9rem;
+  }
+
+  /* CTA banner */
+  .cta-banner{
+    position:relative;
+    max-width:1200px;
+    margin:0 auto 80px;
+    padding:60px 40px;
+    background:var(--yellow);
+    border-radius:20px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-pink-blob{
+    position:absolute;
+    left:-60px; top:0; bottom:0;
+    width:180px;
+    background:var(--pink);
+    border-radius:50%;
+  }
+  .cta-squiggle{
+    position:absolute;
+    left:30px; bottom:40px;
+    width:110px;
+  }
+  .cta-dot-grid{
+    position:absolute;
+    right:60px; top:40px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+  }
+  .cta-dot-grid span{width:6px; height:6px; border-radius:50%; background:var(--brown);}
+  .cta-banner h2{
+    font-size:2rem;
+    font-weight:800;
+    margin-bottom:12px;
+    position:relative;
+    z-index:2;
+  }
+  .cta-banner p{
+    color:#333;
+    margin-bottom:28px;
+    position:relative;
+    z-index:2;
+  }
+  .cta-banner .btn-primary{position:relative; z-index:2;}
+
+  /* Footer */
+  footer{
+    background:var(--black);
+    color:#ccc;
+    padding:60px 40px 0;
+  }
+  .footer-grid{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:20px;
+  }
+  .footer-col h4{color:#fff; font-size:0.95rem; margin-bottom:14px;}
+  .footer-col p{font-size:0.85rem; color:#999; line-height:1.7;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:10px; font-size:0.9rem;}
+  .footer-col ul li a:hover{color:var(--pink);}
+  .footer-contact-item{display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:0.9rem;}
+  .footer-social{display:flex; gap:12px;}
+  .footer-social a{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--pink);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem; color:#fff;
+  }
+  .footer-logo{
+    font-size:1.4rem;
+    font-weight:800;
+    color:#fff;
+    margin-top:10px;
+  }
+  .footer-logo span{color:var(--pink);}
+  .footer-bottom{
+    border-top:1px solid #333;
+    text-align:center;
+    padding:20px 0;
+    font-size:0.85rem;
+    color:#777;
+  }
+
+  @media (max-width: 900px){
+    nav{display:none;}
+    .hero-content h1{font-size:2.2rem;}
+    .cases-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width: 560px){
+    .case-stats{grid-template-columns:1fr;}
+    .stat{border-right:none; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:10px;}
+    .stat:last-child{border-bottom:none;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Growth<span>MUSE</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="success-cases.html" class="active">Success Cases</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn-primary">Book a Call</a>
+</header>
+
+<section class="hero">
+  <div class="hero-pink-blob"></div>
+  <svg class="hero-yellow-squiggle" viewBox="0 0 100 20"><path d="M0 10 Q 15 0, 30 10 T 60 10 T 90 10" stroke="#F4C430" stroke-width="3" fill="none"/></svg>
+  <div class="hero-dot-ring">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-content">
+    <h1>Success Cases</h1>
+    <p>Real results. Real impact. See how GrowthMUSE helps businesses in Ireland and beyond grow smarter.</p>
+  </div>
+</section>
+
+<section class="cases-section">
+  <div class="cases-grid">
+
+    <div class="case-card">
+      <div class="case-image-wrap">
+        <div class="case-tag">🛒 E-Commerce</div>
+        <div class="case-image-placeholder">🖼️</div>
+      </div>
+      <div class="case-body">
+        <h3>150% Revenue Growth</h3>
+        <p>We helped an Irish e-commerce brand scale profitably through performance marketing and CRO.</p>
+        <div class="case-stats">
+          <div class="stat">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value">+150%</div>
+            <div class="stat-label">Revenue</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-value">3.5x</div>
+            <div class="stat-label">ROAS</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value">+220%</div>
+            <div class="stat-label">Traffic</div>
+          </div>
+        </div>
+        <a href="#" class="view-case">View Full Case →</a>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-image-wrap">
+        <div class="case-tag">💻 SaaS/Tech</div>
+        <div class="case-image-placeholder">🖼️</div>
+      </div>
+      <div class="case-body">
+        <h3>3x Qualified Leads</h3>
+        <p>We generated high-intent leads and reduced acquisition costs for a B2B SaaS company.</p>
+        <div class="case-stats">
+          <div class="stat">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value">3x</div>
+            <div class="stat-label">Leads</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📉</div>
+            <div class="stat-value">-40%</div>
+            <div class="stat-label">CAC</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value">+180%</div>
+            <div class="stat-label">Demo Requests</div>
+          </div>
+        </div>
+        <a href="#" class="view-case">View Full Case →</a>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-image-wrap">
+        <div class="case-tag">❤️ Healthcare</div>
+        <div class="case-image-placeholder">🖼️</div>
+      </div>
+      <div class="case-body">
+        <h3>200% More Appointments</h3>
+        <p>We improved local visibility and drove qualified traffic that converts for a healthcare clinic.</p>
+        <div class="case-stats">
+          <div class="stat">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value">+200%</div>
+            <div class="stat-label">Appointments</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📍</div>
+            <div class="stat-value">5x</div>
+            <div class="stat-label">Local Visibility</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">🌐</div>
+            <div class="stat-value">+300%</div>
+            <div class="stat-label">Organic Traffic</div>
+          </div>
+        </div>
+        <a href="#" class="view-case">View Full Case →</a>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-image-wrap">
+        <div class="case-tag">🏛️ Finance</div>
+        <div class="case-image-placeholder">🖼️</div>
+      </div>
+      <div class="case-body">
+        <h3>5x Pipeline Growth</h3>
+        <p>We built a scalable demand engine that fueled pipeline and improved lead quality for a financial services firm.</p>
+        <div class="case-stats">
+          <div class="stat">
+            <div class="stat-icon">🔀</div>
+            <div class="stat-value">5x</div>
+            <div class="stat-label">Pipeline</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value">+250%</div>
+            <div class="stat-label">MQLs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📉</div>
+            <div class="stat-value">-35%</div>
+            <div class="stat-label">Cost per Lead</div>
+          </div>
+        </div>
+        <a href="#" class="view-case">View Full Case →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="cta-pink-blob"></div>
+  <svg class="cta-squiggle" viewBox="0 0 100 20"><path d="M0 10 Q 15 0, 30 10 T 60 10 T 90 10" stroke="#5B4636" stroke-width="3" fill="none"/></svg>
+  <div class="cta-dot-grid">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <h2>Ready to Be Our Next Success Story?</h2>
+  <p>Let's create real growth for your business.</p>
+  <a href="contact.html" class="btn-primary">Book a Call</a>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About</h4>
+      <p>GrowthMUSE is an Ireland-based growth marketing agency that helps ambitious businesses attract, convert, and scale with data-driven strategies and creative execution.</p>
+      <div class="footer-logo">Growth<span>MUSE</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="success-cases.html">Success Cases</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">✉️ hello@growthmuse.com</div>
+      <div class="footer-contact-item">📞 +353 87 123 4567</div>
+      <div class="footer-contact-item">📍 Dublin, Ireland</div>
+    </div>
+    <div class="footer-col">
+      <h4>Social</h4>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 GrowthMUSE. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

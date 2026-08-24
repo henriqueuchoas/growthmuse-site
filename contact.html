@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | GrowthMUSE</title>
+<style>
+  :root{
+    --pink:#EC4979;
+    --pink-dark:#D93A68;
+    --yellow:#F4C430;
+    --brown:#5B4636;
+    --black:#111111;
+    --cream:#FBF3E9;
+    --gray:#666666;
+    --light-pink-bg:#fdeef2;
+    --light-yellow-bg:#fbf3e0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color:var(--black);
+    line-height:1.6;
+    overflow-x:hidden;
+    background:#fff;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* Header */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 40px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .logo{font-size:1.6rem; font-weight:800; color:var(--black);}
+  .logo span{color:var(--pink);}
+  nav{display:flex; gap:32px; align-items:center;}
+  nav a{
+    font-weight:600; font-size:0.95rem; color:var(--black);
+    padding-bottom:6px; position:relative;
+  }
+  nav a.active{color:var(--pink);}
+  nav a.active::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:100%; height:2px; background:var(--pink);
+  }
+  .btn-primary{
+    background:var(--pink); color:#fff; padding:12px 26px;
+    border-radius:30px; font-weight:700; font-size:0.95rem;
+    border:none; cursor:pointer; display:inline-block;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-primary:hover{background:var(--pink-dark); transform:translateY(-2px);}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    max-width:1200px;
+    margin:20px auto 0;
+    padding:90px 40px;
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+    background:linear-gradient(rgba(10,15,25,0.55), rgba(10,15,25,0.65)),
+      url('https://images.unsplash.com/photo-1590167763680-72ee15680adf?w=1200&auto=format&fit=crop&q=60') center/cover no-repeat;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:14px;
+  }
+  .hero p{
+    color:#eee;
+    font-size:1.05rem;
+  }
+
+  /* Get in Touch */
+  .contact-section{
+    max-width:1200px;
+    margin:80px auto;
+    padding:0 40px;
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:60px;
+  }
+  .contact-info h2{
+    font-size:2rem;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .underline{
+    width:50px; height:3px;
+    background:var(--yellow);
+    margin-bottom:20px;
+  }
+  .contact-info p{
+    color:var(--gray);
+    margin-bottom:32px;
+    max-width:400px;
+  }
+  .info-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:26px;
+  }
+  .info-icon{
+    width:48px; height:48px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .info-icon.pink{background:var(--pink);}
+  .info-icon.yellow{background:var(--yellow); color:var(--black);}
+  .info-icon.brown{background:var(--brown);}
+  .info-item h4{font-size:1rem; font-weight:700; margin-bottom:2px;}
+  .info-item p{color:var(--gray); font-size:0.9rem; margin:0;}
+
+  .contact-form{
+    background:var(--light-pink-bg);
+    border-radius:16px;
+    padding:36px;
+  }
+  .form-group{margin-bottom:20px;}
+  .form-group label{
+    display:block;
+    font-weight:700;
+    font-size:0.9rem;
+    margin-bottom:8px;
+  }
+  .form-group label .required{color:var(--pink);}
+  .form-group input, .form-group textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    font-size:0.92rem;
+    font-family:inherit;
+    background:#fff;
+  }
+  .form-group textarea{resize:vertical; min-height:110px;}
+  .form-group input:focus, .form-group textarea:focus{
+    outline:2px solid var(--pink);
+    border-color:var(--pink);
+  }
+  .submit-btn{
+    width:100%;
+    background:var(--pink);
+    color:#fff;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--pink-dark);}
+
+  /* Book a Call */
+  .book-call-section{
+    background:var(--light-yellow-bg);
+    padding:70px 40px;
+  }
+  .book-call-inner{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .book-call-inner h2{
+    font-size:1.8rem;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .book-call-inner .underline{background:var(--yellow);}
+  .book-call-inner p{color:var(--gray); max-width:380px;}
+  .calendar-placeholder{
+    border:2px dashed #ccc;
+    border-radius:14px;
+    background:#fff;
+    padding:60px 20px;
+    text-align:center;
+    color:#999;
+    font-size:0.95rem;
+  }
+  .calendar-icon{font-size:2.2rem; margin-bottom:12px;}
+
+  /* FAQ */
+  .faq-section{
+    max-width:1000px;
+    margin:80px auto;
+    padding:0 40px;
+    text-align:center;
+  }
+  .faq-section h2{
+    font-size:2rem;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .faq-section .underline{margin:0 auto 40px;}
+  .faq-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    text-align:left;
+  }
+  .faq-card{
+    border:1px solid #eee;
+    border-radius:14px;
+    padding:26px;
+    display:flex;
+    gap:16px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.03);
+  }
+  .faq-icon{
+    width:36px; height:36px;
+    border-radius:50%;
+    background:var(--pink);
+    color:#fff;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:0.9rem;
+  }
+  .faq-card h4{font-size:1rem; font-weight:700; margin-bottom:8px;}
+  .faq-card p{color:var(--gray); font-size:0.88rem;}
+
+  /* Talk now banner */
+  .talk-banner{
+    background:var(--light-pink-bg);
+    text-align:center;
+    padding:50px 40px;
+  }
+  .talk-banner h2{
+    font-size:1.6rem;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+  .talk-banner p{color:var(--gray); margin-bottom:8px;}
+  .talk-banner a.back-home{
+    color:var(--pink);
+    font-weight:700;
+    text-decoration:underline;
+  }
+
+  /* Footer */
+  footer{
+    background:var(--brown);
+    color:#e8ddd2;
+    padding:60px 40px 0;
+  }
+  .footer-grid{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:20px;
+  }
+  .footer-col h4{
+    color:#fff;
+    font-size:0.95rem;
+    margin-bottom:14px;
+    position:relative;
+    padding-bottom:10px;
+  }
+  .footer-col h4::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:30px;
+    height:2px;
+    background:var(--yellow);
+  }
+  .footer-col p{font-size:0.85rem; color:#d8cabb; line-height:1.7;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:10px; font-size:0.9rem;}
+  .footer-col ul li a:hover{color:var(--yellow);}
+  .footer-contact-item{display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:0.9rem;}
+  .footer-social{display:flex; gap:12px;}
+  .footer-social a{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--pink);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem; color:#fff;
+  }
+  .footer-bottom{
+    border-top:1px solid #6b5a4a;
+    text-align:center;
+    padding:20px 0;
+    font-size:0.85rem;
+    color:#c9b9a8;
+    margin-top:20px;
+  }
+
+  @media (max-width: 900px){
+    nav{display:none;}
+    .hero h1{font-size:2.2rem;}
+    .contact-section{grid-template-columns:1fr;}
+    .book-call-inner{grid-template-columns:1fr;}
+    .faq-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width: 560px){
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Growth<span>MUSE</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="success-cases.html">Success Cases</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn-primary">Book a Call</a>
+</header>
+
+<section class="hero">
+  <h1>Contact Us</h1>
+  <p>We'd love to hear from you. Let's build something great together.</p>
+</section>
+
+<section class="contact-section">
+  <div class="contact-info">
+    <h2>Get in Touch</h2>
+    <div class="underline"></div>
+    <p>Have a question, project idea, or just want to say hello? Reach out using the details below or send us a message. We'll get back to you as soon as possible.</p>
+
+    <div class="info-item">
+      <div class="info-icon pink">✉️</div>
+      <div>
+        <h4>Email</h4>
+        <p>hello@growthmuse.com</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon yellow">📞</div>
+      <div>
+        <h4>Phone</h4>
+        <p>+353 87 123 4567</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon brown">📍</div>
+      <div>
+        <h4>Location</h4>
+        <p>Dublin, Ireland</p>
+      </div>
+    </div>
+  </div>
+
+  <form class="contact-form" onsubmit="return false;">
+    <div class="form-group">
+      <label>Name <span class="required">*</span></label>
+      <input type="text" placeholder="Your full name" required>
+    </div>
+    <div class="form-group">
+      <label>Email <span class="required">*</span></label>
+      <input type="email" placeholder="Your email address" required>
+    </div>
+    <div class="form-group">
+      <label>Company</label>
+      <input type="text" placeholder="Your company name">
+    </div>
+    <div class="form-group">
+      <label>Message <span class="required">*</span></label>
+      <textarea placeholder="How can we help you?" required></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Send Message</button>
+  </form>
+</section>
+
+<section class="book-call-section">
+  <div class="book-call-inner">
+    <div>
+      <h2>Book a Call</h2>
+      <div class="underline"></div>
+      <p>Schedule a free consultation call with our team at a time that works best for you.</p>
+    </div>
+    <div class="calendar-placeholder">
+      <div class="calendar-icon">📅</div>
+      Calendar Embed Placeholder
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="underline"></div>
+  <div class="faq-grid">
+    <div class="faq-card">
+      <div class="faq-icon">?</div>
+      <div>
+        <h4>What services does GrowthMUSE offer?</h4>
+        <p>We offer a full range of digital marketing services including strategy, SEO, PPC, social media, content marketing, and analytics.</p>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-icon">?</div>
+      <div>
+        <h4>Who do you work with?</h4>
+        <p>We work with startups, SMEs, and scaling businesses across various industries in Ireland and beyond.</p>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-icon">?</div>
+      <div>
+        <h4>How do you charge for your services?</h4>
+        <p>We offer flexible pricing models including monthly retainers and project-based fees tailored to your needs.</p>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-icon">?</div>
+      <div>
+        <h4>How soon can we get started?</h4>
+        <p>We can typically get started within 1-2 weeks after our initial consultation and agreement on scope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="talk-banner">
+  <h2>Prefer to Talk Now?</h2>
+  <p>Give us a call at <strong>+353 87 123 4567</strong> or email us at <strong>hello@growthmuse.com</strong></p>
+  <a href="index.html" class="back-home">Back to Home</a>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About GrowthMUSE</h4>
+      <p>We're a results-driven marketing agency based in Ireland helping ambitious brands grow through strategy, creativity, and data. Your growth is our muse.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="success-cases.html">Success Cases</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">✉️ hello@growthmuse.com</div>
+      <div class="footer-contact-item">📞 +353 87 123 4567</div>
+      <div class="footer-contact-item">📍 Dublin, Ireland</div>
+    </div>
+    <div class="footer-col">
+      <h4>Social</h4>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 GrowthMUSE. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
